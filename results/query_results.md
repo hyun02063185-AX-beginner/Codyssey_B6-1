@@ -21,6 +21,8 @@ ORDER BY name;
 
 *(3행)*
 
+![Q01 실제 실행 화면](screenshots/Q01.png)
+
 ## Q02. 시험 점수 상위 5건
 
 > 확인: ORDER BY DESC 와 LIMIT 로 가장 높은 점수 5건을 뽑는다.
@@ -42,6 +44,8 @@ LIMIT 5;
 
 *(5행)*
 
+![Q02 실제 실행 화면](screenshots/Q02.png)
+
 ## Q03. 성이 '김'인 학생 검색
 
 > 확인: LIKE 패턴 검색으로 이름 앞부분이 일치하는 학생을 찾는다.
@@ -59,6 +63,8 @@ ORDER BY id;
 | 9 | 김서윤 | seoyun.kim@example.com |
 
 *(2행)*
+
+![Q03 실제 실행 화면](screenshots/Q03.png)
 
 ## Q04. 2026-10-01 이후 시험 기록 (최신순)
 
@@ -85,6 +91,8 @@ ORDER BY exam_date DESC, point DESC;
 | 23 | 23 | 2026-10-02 | 71 |
 
 *(10행)*
+
+![Q04 실제 실행 화면](screenshots/Q04.png)
 
 ## Q05. 학생별 수강 중인 수업 목록
 
@@ -129,6 +137,8 @@ ORDER BY s.id, c.id;
 
 *(26행)*
 
+![Q05 실제 실행 화면](screenshots/Q05.png)
+
 ## Q06. 수업별 과목과 담당 강사
 
 > 확인: INNER JOIN 으로 course - subject - teacher 를 연결해 수업 정보를 한 번에 본다.
@@ -157,6 +167,8 @@ ORDER BY c.id;
 | 영어 회화 | 영어 | 김하늘 | 토 |
 
 *(12행)*
+
+![Q06 실제 실행 화면](screenshots/Q06.png)
 
 ## Q07. 학생 이름 + 수업명 + 시험 점수
 
@@ -187,6 +199,8 @@ LIMIT 10;
 
 *(10행)*
 
+![Q07 실제 실행 화면](screenshots/Q07.png)
+
 ## Q08. 수강 신청이 없는 학생
 
 > 확인: LEFT JOIN 후 NULL 인 행만 골라 연결 데이터가 없는 학생을 찾는다.
@@ -203,6 +217,8 @@ WHERE e.id IS NULL;
 | 15 | 문태양 | 새봄중 |
 
 *(1행)*
+
+![Q08 실제 실행 화면](screenshots/Q08.png)
 
 ## Q09. 수강생이 없는 수업
 
@@ -221,6 +237,8 @@ WHERE e.id IS NULL;
 | 12 | 영어 회화 | 김하늘 |
 
 *(1행)*
+
+![Q09 실제 실행 화면](screenshots/Q09.png)
 
 ## Q10. 수업별 수강생 수
 
@@ -251,6 +269,8 @@ ORDER BY student_count DESC, c.id;
 
 *(12행)*
 
+![Q10 실제 실행 화면](screenshots/Q10.png)
+
 ## Q11. 학생별 평균 점수 (평균 80점 이상만)
 
 > 확인: AVG 와 GROUP BY, HAVING 으로 학생별 평균을 구하고 조건으로 거른다.
@@ -277,6 +297,8 @@ ORDER BY avg_point DESC;
 | 정도윤 | 3 | 80.3 |
 
 *(6행)*
+
+![Q11 실제 실행 화면](screenshots/Q11.png)
 
 ## Q12. 강사별 시험 응시 건수 / 총점 / 평균 점수
 
@@ -310,6 +332,8 @@ ORDER BY avg_point DESC;
 
 *(10행)*
 
+![Q12 실제 실행 화면](screenshots/Q12.png)
+
 ## Q13. 학교별 학생 수
 
 > 확인: GROUP BY 로 학교별 인원을 세고 인원이 많은 순으로 정렬한다.
@@ -329,6 +353,8 @@ ORDER BY student_count DESC, school;
 | 해든고 | 3 |
 
 *(4행)*
+
+![Q13 실제 실행 화면](screenshots/Q13.png)
 
 ## Q14. 전체 평균 점수보다 높은 시험 기록
 
@@ -360,6 +386,8 @@ LIMIT 10;
 
 *(10행)*
 
+![Q14 실제 실행 화면](screenshots/Q14.png)
+
 ## Q15. enrollment.student_id 인덱스 생성
 
 > 확인: 학생별 수강 조회에 쓰이는 FK 컬럼에 인덱스를 만들고, 실행 계획에서 사용 여부를 본다.
@@ -381,6 +409,8 @@ SELECT * FROM enrollment WHERE student_id = 5;
 | 3 | 0 | 0 | SEARCH enrollment USING INDEX idx_enrollment_student_id (student_id=?) |
 
 *(1행)*
+
+![Q15 실제 실행 화면](screenshots/Q15.png)
 
 ## Q16. 시험 점수 정정 (UPDATE)
 
@@ -405,6 +435,8 @@ SELECT id, point FROM score WHERE id = 7;
 | 7 | 62 |
 
 *(1행)*
+
+![Q16 실제 실행 화면](screenshots/Q16.png)
 
 ## Q17. 수강 신청이 없는 학생 삭제 (DELETE)
 
@@ -431,3 +463,5 @@ SELECT COUNT(*) AS student_count_after FROM student;
 | 14 |
 
 *(1행)*
+
+![Q17 실제 실행 화면](screenshots/Q17.png)
