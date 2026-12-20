@@ -8,7 +8,7 @@
 교육장 Intel iMac(macOS, 관리자 권한 없음)은 주기적으로 초기화됩니다. Mac 터미널에서 저장소를 다시 복제하고 준비 스크립트를 실행합니다.
 
 ```bash
-git clone --branch docs/b61-peer-review-evidence https://github.com/hyun02063185-AX-beginner/Codyssey_B6-1.git
+git clone https://github.com/hyun02063185-AX-beginner/Codyssey_B6-1.git
 cd Codyssey_B6-1
 bash scripts/prepare-demo.sh
 ```
