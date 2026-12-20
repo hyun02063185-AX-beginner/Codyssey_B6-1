@@ -77,6 +77,10 @@ def main():
                 md += [f"*(실행 완료, 영향 행 수: {cur.rowcount})*" if cur.rowcount >= 0 else "*(실행 완료)*", ""]
         conn.commit()
 
+        image = Path("screenshots") / f"{qid}.png"
+        if (OUT.parent / image).is_file():
+            md += [f"![{qid} 실제 실행 화면]({image.as_posix()})", ""]
+
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text("\n".join(md), encoding="utf-8")
     print(f"완료: {OUT.relative_to(ROOT)} ({(len(blocks) - 1) // 3}개 쿼리)")

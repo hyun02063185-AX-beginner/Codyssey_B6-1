@@ -179,7 +179,7 @@ python3 -B scripts/peer_review.py --all
 | 인덱스 | Q15 | CREATE INDEX + EXPLAIN QUERY PLAN |
 | 수정 / 삭제 | Q16~Q17 | UPDATE, DELETE (변경 전후 조회 포함) |
 
-각 쿼리의 설명과 실행 결과는 [`results/query_results.md`](results/query_results.md) 에서 볼 수 있다.
+각 쿼리의 설명, SQL 실행 결과 텍스트와 실제 실행 화면 캡처(Q01~Q17)는 [`results/query_results.md`](results/query_results.md) 에서 함께 볼 수 있다.
 
 ## 7. DB 전용 문법 (SQLite)
 
