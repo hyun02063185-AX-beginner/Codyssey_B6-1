@@ -3,6 +3,33 @@
 공부방의 **학생 · 수강 · 시험 성적**을 관리하는 SQL 데이터베이스를 설계하고, 샘플 데이터 입력부터 핵심 쿼리 17개까지 직접 작성한 실습 결과물입니다.
 백엔드 프레임워크 없이 **SQLite + SQL**만 사용했고, 모든 데이터는 **가상 데이터**입니다.
 
+## 0. Quick Start — 환경 준비 및 시연 시작
+
+교육장 Intel iMac(macOS, 관리자 권한 없음)은 주기적으로 초기화됩니다. Mac 터미널에서 저장소를 다시 복제하고 준비 스크립트를 실행합니다.
+
+```bash
+git clone --branch docs/b61-peer-review-evidence https://github.com/hyun02063185-AX-beginner/Codyssey_B6-1.git
+cd Codyssey_B6-1
+bash scripts/prepare-demo.sh
+```
+
+이미 해당 브랜치의 저장소가 있다면 폴더에서 준비 스크립트만 다시 실행합니다. `[DONE] 시연 준비 완료`가 나오면 안내된 다음 명령으로 [동료평가 시연 안내서](docs/peer-review.md)를 시작합니다.
+
+```bash
+python3 -B -i scripts/peer_review.py
+```
+
+### 준비 스크립트에서 자동 수행하는 작업
+
+| 검증 대상 | 자동 수행 항목 | 관련 STEP |
+|---|---|---|
+| 실행 환경 | Python 3, 내장 SQLite 로딩 및 SQLite CLI 사용 가능 여부 확인 | [0](docs/peer-review.md#step-0-sqlite-환경-및-db-준비-1분) |
+| 초기 DB | 메모리 DB의 스키마·샘플 SQL 로딩, 테이블 6개와 초기 행 수 확인 | [1](docs/peer-review.md#step-1-테이블-설계-및-erd-1분), [2](docs/peer-review.md#step-2-샘플-데이터-입력-및-행-수-확인-1분) |
+| 무결성 | FK 활성화, 선언 5개, 무결성 실험 및 위반 0건 | [3](docs/peer-review.md#step-3-pkfk-및-제약조건-검증-15분) |
+| 쿼리 | 원본 Q01~Q17 및 시연 보조 실험 순차 실행, 변경 후 결과 확인 | [4~8](docs/peer-review.md#step-4-기본-조회-및-join-15분) |
+
+모든 사전 검증은 실행할 때마다 새 메모리 DB에서 수행하며, 종료 시 사라집니다. 관리자 권한, 외부 Python 패키지, Homebrew 없이 기존 Python 3와 내장 SQLite를 사용합니다. Python 3를 사용할 수 없는 경우 [SQLite CLI 대체 시연](docs/peer-review.md#sqlite-cli-대체-시연)을 이용합니다.
+
 ## 동료평가 및 AI 평가 보완 자료
 
 - [동료평가 시연 안내서 (STEP 0~8, 약 12분)](docs/peer-review.md)
@@ -105,6 +132,7 @@ erDiagram
 │   └── mission_study.md     # 학습 노트 및 보완 해설
 └── scripts/
     ├── run_all.sh           # 전체 실행 + 결과 문서 생성
+    ├── prepare-demo.sh      # 교육장 Mac 시연 사전 검증
     ├── peer_review.py       # 격리된 메모리 DB 시연 및 실행 증빙
     └── run_queries.py
 ```
@@ -113,9 +141,9 @@ erDiagram
 
 ```bash
 # 안전한 동료평가 실습: 메모리 DB에서 순서대로 전체 실행
-python scripts/peer_review.py --all
-# 단계별 시연 (macOS에서 필요하면 python3 사용)
-python -i scripts/peer_review.py
+python3 -B scripts/peer_review.py --all
+# 단계별 시연 (macOS)
+python3 -B -i scripts/peer_review.py
 
 # 기존 결과 문서 재생성 (실습 전용 폴더에서만 실행)
 ./scripts/run_all.sh
@@ -123,7 +151,7 @@ python -i scripts/peer_review.py
 
 > 기존 `run_all.sh` 및 `run_queries.py`는 같은 이름의 `student_mgmt.db`를 삭제하고 재생성한다. 사용자 데이터가 있는 폴더에서 실행하지 않는다. 새 시연 스크립트는 메모리 DB를 사용한다. SQLite 외래키 검사는 연결별 설정이므로 모든 SQL 파일 맨 위에서 `PRAGMA foreign_keys = ON;`을 설정한다.
 
-`sqlite3` CLI가 설치된 환경에서는 `sqlite3 :memory:`를 실행한 뒤 같은 대화창에서 `.headers on`, `.mode column`, `.read sql/01_schema.sql`, `.read sql/02_sample_data.sql`, `.read sql/03_queries.sql` 순으로 실행할 수 있다.
+`sqlite3` CLI가 있는 Mac에서는 `sqlite3 -init /dev/null :memory:`로 시작하는 [대체 시연](docs/peer-review.md#sqlite-cli-대체-시연)에서 동일한 원본 SQL을 실행할 수 있다.
 
 ## 5. 샘플 데이터
 
