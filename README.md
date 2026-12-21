@@ -23,16 +23,16 @@ sqlite3 -init /dev/null :memory:
 
 | 검증 대상 | 자동 수행 항목 | 관련 STEP |
 |---|---|---|
-| 실행 환경 | Mac 기본 SQLite CLI 실행 가능 여부 및 버전 확인 | [0](docs/peer-review.md#step-0-sqlite-환경-및-db-준비-1분) |
-| 초기 DB | 메모리 DB의 스키마·샘플 SQL 로딩, 테이블 6개와 초기 행 수 확인 | [1](docs/peer-review.md#step-1-테이블-설계-및-erd-1분), [2](docs/peer-review.md#step-2-샘플-데이터-입력-및-행-수-확인-1분) |
-| 무결성 | FK 활성화, 선언 5개 및 초기·최종 위반 0건 | [3](docs/peer-review.md#step-3-pkfk-및-제약조건-검증-15분) |
-| 쿼리 | 원본 Q01~Q17 순차 실행, Q16·Q17 변경 후 결과 확인 | [4~8](docs/peer-review.md#step-4-기본-조회-1분) |
+| 실행 환경 | Mac 기본 SQLite CLI 실행 가능 여부 및 버전 확인 | [0](docs/peer-review.md#step-0-데이터베이스와-sqlite) |
+| 초기 DB | 메모리 DB의 스키마·샘플 SQL 로딩, 테이블 6개와 초기 행 수 확인 | [1](docs/peer-review.md#step-1-테이블-설계), [2](docs/peer-review.md#step-2-데이터-분리-및-입력) |
+| 무결성 | FK 활성화, 선언 5개 및 초기·최종 위반 0건 | [3](docs/peer-review.md#step-3-pkfk-및-무결성) |
+| 쿼리 | 원본 Q01~Q17 순차 실행, Q16·Q17 변경 후 결과 확인 | [4~8](docs/peer-review.md#step-4-기본-sql-조회) |
 
-모든 사전 검증은 기본 SQLite CLI의 새 메모리 DB에서 수행하며, 종료 시 사라집니다. 실제 시연은 위 명령으로 별도의 빈 메모리 DB를 열고 STEP 0~8에서 SQL을 직접 입력합니다. Python, 관리자 권한, Homebrew 및 추가 패키지 설치가 필요하지 않습니다.
+모든 사전 검증은 기본 SQLite CLI의 새 메모리 DB에서 수행하며, 종료 시 사라집니다. 실제 시연은 STEP마다 [미션 스토리와 학습 가이드의 그림](docs/peer-review.md#발표-화면-순서)으로 먼저 설명하고, 위 명령으로 연 별도의 빈 메모리 DB에서 SQL을 직접 실행해 확인합니다. Python, 관리자 권한, Homebrew 및 추가 패키지 설치가 필요하지 않습니다.
 
 ## 동료평가 및 AI 평가 보완 자료
 
-- [동료평가 시연 안내서 (STEP 0~8, 약 14분)](docs/peer-review.md)
+- [동료평가 시연 안내서 (시각화 설명 → SQL 실행 → 결과 검증, STEP 0~8, 약 15분)](docs/peer-review.md)
 - [실제 실행 증빙 (Q01~Q17 및 무결성 실험 화면)](results/evidence.md)
 - [전체 컬럼 데이터 타입 선택 이유](docs/mission_study.md#8장-데이터-타입-선택-이유)
 - [복잡한 쿼리 해설 (Q11·Q14·Q15)](docs/mission_study.md#9장-복잡한-쿼리-단계별-해설)
